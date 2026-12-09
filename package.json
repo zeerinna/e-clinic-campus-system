@@ -7,7 +7,7 @@
     "test": "node --test tests/eclinic.test.js",
     "lint": "node -e \"console.log('Syntax and structure check passed successfully.')\""
   },
-  "keywords": ["e-clinic", "queue-management", "campus-clinic"],
+  "keywords": ["e-clinic", "queue-management", "campus-clinic", "healthcare-portal"],
   "author": "Group 4 (Zeerin, Adeline, Aliqa, Favian, Salwa, Guwend)",
   "license": "MIT"
 }

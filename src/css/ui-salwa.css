@@ -5,9 +5,9 @@
 
 /* TODO (Salwa): Refine Staff action button spacing and workload stat tiles */
 .workload-card .stat-tile {
-  border-left: 4px solid #1b365d;
+  border-left: 4px solid #2563eb;
 }
 
 .action-group .btn-sm {
-  border-radius: 5px;
+  border-radius: 8px;
 }

@@ -1,6 +1,6 @@
 // Browser UI Controller for e-Clinic Campus Clinic System
 
-const STORAGE_KEY = "eclinic_appointments_v1";
+const STORAGE_KEY = "eclinic_appointments_v2";
 
 const DEFAULT_DATA = [
   {
@@ -166,6 +166,7 @@ document.getElementById("loginForm").addEventListener("submit", e => {
   }
   currentUser = { role, name };
   document.getElementById("loginSection").classList.add("hidden");
+  document.getElementById("navCtaBtn").classList.add("hidden");
   document.getElementById("userSessionBar").classList.remove("hidden");
   document.getElementById("currentUserLabel").textContent = window.FavianUX.getWelcomeBanner(role, name);
 
@@ -179,6 +180,7 @@ document.getElementById("loginForm").addEventListener("submit", e => {
 document.getElementById("logoutBtn").addEventListener("click", () => {
   currentUser = null;
   document.getElementById("userSessionBar").classList.add("hidden");
+  document.getElementById("navCtaBtn").classList.remove("hidden");
   document.querySelectorAll(".portal-view").forEach(el => el.classList.add("hidden"));
   document.getElementById("loginSection").classList.remove("hidden");
 });

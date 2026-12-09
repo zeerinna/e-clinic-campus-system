@@ -1,6 +1,6 @@
 # e-Clinic — Campus Clinic Appointment & Queue Management System
 
-Web-based appointment scheduling and real-time queue management portal designed for campus health services (**Group 4**).
+Modern web-based appointment scheduling and real-time queue management portal designed for campus health services (**Group 4**).
 
 ## 1. Project Overview & Features
 * **Role-Based Portal Access (`US-01`):** Dedicated views for **Students**, **Clinic Staff**, and **Doctors**.
