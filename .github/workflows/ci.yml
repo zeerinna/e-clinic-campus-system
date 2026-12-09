@@ -1,0 +1,34 @@
+name: e-Clinic CI Pipeline
+
+on:
+  push:
+    branches: [ main, develop, 'feature/**' ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  build-and-test:
+    name: Verify Code Structure & Run Unit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate HTML & Asset Files
+        run: |
+          test -f index.html
+          test -f src/css/main.css
+          test -f src/js/core.js
+          echo "All core frontend assets verified."
+
+      - name: Run Linting & Syntax Check
+        run: npm run lint
+
+      - name: Run Automated Unit Tests
+        run: npm test

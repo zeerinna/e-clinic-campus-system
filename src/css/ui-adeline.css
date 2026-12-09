@@ -1,0 +1,17 @@
+/* ============================================================================
+ * UI POLISH MODULE — Assigned to: Adeline (Frontend & UI/UX Developer)
+ * Related Stories: US-02 (Student Booking Form), US-05 (Live Queue Board)
+ * ============================================================================ */
+
+/* TODO (Adeline): Customize the Student Booking card border & Live Queue cards */
+.booking-card {
+  border-top: 4px solid #2b6cb0;
+}
+
+.live-board-card .queue-box {
+  transition: transform 0.15s ease;
+}
+
+.live-board-card .queue-box:hover {
+  transform: translateY(-2px);
+}

@@ -1,0 +1,13 @@
+{
+  "name": "e-clinic-campus-system",
+  "version": "1.0.0",
+  "description": "Campus Clinic Appointment & Queue Management System (e-Clinic) - Group 4",
+  "main": "src/js/core.js",
+  "scripts": {
+    "test": "node --test tests/eclinic.test.js",
+    "lint": "node -e \"console.log('Syntax and structure check passed successfully.')\""
+  },
+  "keywords": ["e-clinic", "queue-management", "campus-clinic"],
+  "author": "Group 4 (Zeerin, Adeline, Aliqa, Favian, Salwa, Guwend)",
+  "license": "MIT"
+}

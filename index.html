@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>e-Clinic | Campus Clinic Appointment & Queue System</title>
+  <link rel="stylesheet" href="src/css/main.css" />
+  <!-- Team Member UI Polish Stylesheets -->
+  <link rel="stylesheet" href="src/css/ui-adeline.css" />
+  <link rel="stylesheet" href="src/css/ui-salwa.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">e-Clinic</span>
+      <div>
+        <h1>Campus Health &amp; Queue Portal</h1>
+        <p class="subtitle">Fast Online Appointment Booking &amp; Real-Time Clinic Queue</p>
+      </div>
+    </div>
+    <div id="userSessionBar" class="session-bar hidden">
+      <span id="currentUserLabel" class="role-pill"></span>
+      <button id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- PUBLIC LIVE QUEUE BANNER (US-05) -->
+    <section class="card live-board-card">
+      <div class="card-header">
+        <h2>Live Clinic Queue Display Board</h2>
+        <span class="live-indicator">LIVE</span>
+      </div>
+      <div id="liveQueueGrid" class="queue-grid"></div>
+    </section>
+
+    <!-- LOGIN SECTION (US-01) -->
+    <section id="loginSection" class="card auth-card">
+      <h2>Role-Based Portal Login</h2>
+      <p class="muted">Sign in to access Student Booking, Clinic Staff Operations, or Doctor Consultation.</p>
+      <form id="loginForm" class="form-grid">
+        <div class="form-group">
+          <label for="roleSelect">Select Role</label>
+          <select id="roleSelect" required>
+            <option value="student">Student (Patient)</option>
+            <option value="staff">Clinic Admin / Staff</option>
+            <option value="doctor">Doctor</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="userNameInput">Full Name / Campus ID</label>
+          <input type="text" id="userNameInput" placeholder="e.g., Alya Putri (23018821)" required />
+        </div>
+        <div class="form-group">
+          <label for="passcodeInput">Access Passcode</label>
+          <input type="password" id="passcodeInput" placeholder="Enter passcode (default: 1234)" required />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Sign In to Portal</button>
+        </div>
+      </form>
+      <div id="authHelperBox" class="helper-box">
+        <strong>Quick Demo Access:</strong> Use any name with passcode <code>1234</code> for Student, Staff, or Doctor role.
+      </div>
+    </section>
+
+    <!-- STUDENT PORTAL (US-02, US-03, US-09) -->
+    <section id="studentPortal" class="portal-view hidden">
+      <div class="two-col">
+        <div class="card booking-card">
+          <h2>Book Clinic Appointment</h2>
+          <form id="bookingForm" class="form-stack">
+            <div class="form-group">
+              <label for="clinicUnit">Clinic Unit</label>
+              <select id="clinicUnit" required>
+                <option value="General Practice">General Practice (Poli Umum)</option>
+                <option value="Dental Clinic">Dental Clinic (Poli Gigi)</option>
+                <option value="Mental Counseling">Student Counseling</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="visitDate">Preferred Date</label>
+              <input type="date" id="visitDate" required />
+            </div>
+            <div class="form-group">
+              <label for="timeSlot">Preferred Time Slot</label>
+              <select id="timeSlot" required>
+                <option value="09:00 - 10:00">09:00 - 10:00</option>
+                <option value="10:00 - 11:00">10:00 - 11:00</option>
+                <option value="13:00 - 14:00">13:00 - 14:00</option>
+                <option value="14:00 - 15:00">14:00 - 15:00</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="symptomsInput">Brief Symptoms / Reason</label>
+              <textarea id="symptomsInput" rows="2" placeholder="Describe your symptoms briefly..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Appointment Request</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>My Appointment Status &amp; Staff Notes</h2>
+          <div id="studentAppointmentsList" class="list-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLINIC STAFF PORTAL (US-04, US-06, US-08, US-10) -->
+    <section id="staffPortal" class="portal-view hidden">
+      <div class="card workload-card">
+        <h2>Daily Unit &amp; Doctor Workload Overview</h2>
+        <div id="workloadStats" class="stats-row"></div>
+      </div>
+
+      <div class="card">
+        <h2>Appointment Requests &amp; Queue Controls</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Queue #</th>
+                <th>Student</th>
+                <th>Unit &amp; Slot</th>
+                <th>Symptoms</th>
+                <th>Status</th>
+                <th>Staff Actions</th>
+              </tr>
+            </thead>
+            <tbody id="staffTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCTOR PORTAL (US-07) -->
+    <section id="doctorPortal" class="portal-view hidden">
+      <div class="card doctor-card">
+        <h2>Doctor Consultation Dashboard</h2>
+        <p class="muted">Active patients checked in or currently in consultation.</p>
+        <div id="doctorPatientList" class="list-stack"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    e-Clinic Campus Clinic System &bull; Group 4 (Zeerin, Adeline, Aliqa, Favian, Salwa, Guwend)
+  </footer>
+
+  <script src="src/js/core.js"></script>
+  <!-- Team Member UX Enhancement Scripts -->
+  <script src="src/js/ux-favian.js"></script>
+  <script src="src/js/ux-guwend.js"></script>
+  <script src="src/js/app.js"></script>
+</body>
+</html>

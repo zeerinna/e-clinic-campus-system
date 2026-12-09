@@ -1,0 +1,13 @@
+/* ============================================================================
+ * QUEUE CONTROLS & WORKLOAD UI — Assigned to: Salwa (Full-Stack Queue Dev)
+ * Related Stories: US-06 (Staff Queue Controls), US-08 (Workload Overview)
+ * ============================================================================ */
+
+/* TODO (Salwa): Refine Staff action button spacing and workload stat tiles */
+.workload-card .stat-tile {
+  border-left: 4px solid #1b365d;
+}
+
+.action-group .btn-sm {
+  border-radius: 5px;
+}
