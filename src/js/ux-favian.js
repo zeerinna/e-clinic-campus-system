@@ -4,17 +4,19 @@
 // ============================================================================
 
 window.FavianUX = {
-  // TODO (Favian): Customize role welcome message or approval confirmation prompt
   getWelcomeBanner(role, name) {
     const labels = {
-      student: "Student Portal",
-      staff: "Clinic Admin Desk",
+      student: "Student Patient Portal",
+      staff: "Clinic Administration Desk",
       doctor: "Doctor Consultation Room"
     };
-    return `${labels[role] || role} — ${name}`;
+    const roleTitle = labels[role] || role;
+    return `${roleTitle} • ${name}`;
   },
 
   confirmApprovalAction(actionLabel, studentName) {
-    return window.confirm(`Confirm ${actionLabel} for ${studentName}?`);
+    return window.confirm(
+      `[e-Clinic Medical] Confirm ${actionLabel} and assign a live queue number for ${studentName}?`
+    );
   }
 };
