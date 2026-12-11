@@ -4,13 +4,16 @@
 // ============================================================================
 
 window.GuwendUX = {
-  // TODO (Guwend): Customize cancellation reason prompt & consultation badge text
   promptCancellationReason() {
-    const reason = window.prompt("Optional: Enter reason for cancelling this appointment:", "Schedule conflict");
-    return reason === null ? null : (reason.trim() || "Cancelled by student");
+    const reason = window.prompt(
+      "Please enter a reason for cancelling this pending appointment:",
+      "Schedule conflict with class"
+    );
+    if (reason === null) return null;
+    return reason.trim() || "Cancelled by student";
   },
 
   formatConsultationSummary(symptoms) {
-    return `Reported Symptoms: ${symptoms}`;
+    return `Clinical Chief Complaint: ${symptoms}`;
   }
 };
