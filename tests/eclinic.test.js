@@ -56,4 +56,17 @@ test("US-10: Emergency priority moves patient to top of queue with audit note", 
   assert.match(list[0].staffNote, /EMERGENCY PRIORITY/);
 });
 
-// TODO (Aliqa): Add 1 additional test case verifying computeWorkloadSummary()
+test("US-08: Compute daily clinic workload summary accurately", () => {
+  const sample = [
+    { status: "Pending" },
+    { status: "Approved" },
+    { status: "Checked-In" },
+    { status: "Completed" }
+  ];
+
+  const summary = EClinicCore.computeWorkloadSummary(sample);
+  assert.equal(summary.total, 4);
+  assert.equal(summary.pending, 1);
+  assert.equal(summary.activeQueue, 2);
+  assert.equal(summary.completed, 1);
+});
