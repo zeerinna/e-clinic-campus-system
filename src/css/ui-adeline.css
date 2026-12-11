@@ -3,15 +3,31 @@
  * Related Stories: US-02 (Student Booking Form), US-05 (Live Queue Board)
  * ============================================================================ */
 
-/* TODO (Adeline): Customize the Student Booking card border & Live Queue cards */
 .booking-card {
   border-top: 4px solid #2563eb;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%);
+  border-radius: 22px;
+}
+
+.booking-card input:focus,
+.booking-card select:focus,
+.booking-card textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.live-board-card {
+  border-left: 5px solid #0284c7;
 }
 
 .live-board-card .queue-box {
-  transition: transform 0.15s ease;
+  border-radius: 16px;
+  border: 1px solid #bae6fd;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .live-board-card .queue-box:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.12);
 }
