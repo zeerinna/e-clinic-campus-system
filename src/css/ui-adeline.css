@@ -4,26 +4,26 @@
  * ============================================================================ */
 
 .booking-card {
-  border-top: 4px solid #2563eb;
+  border: 1px solid transparent;
   background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%);
-  border-radius: 22px;
+  border-radius: 24px;
 }
 
 .booking-card input:focus,
 .booking-card select:focus,
 .booking-card textarea:focus {
   outline: none;
-  border-color: #2563eb;
+  border-color: transparent;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
 }
 
 .live-board-card {
-  border-left: 5px solid #0284c7;
+  border: 1px solid transparent;
 }
 
 .live-board-card .queue-box {
-  border-radius: 16px;
-  border: 1px solid #bae6fd;
+  border-radius: 18px;
+  border: 1px solid transparent;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
