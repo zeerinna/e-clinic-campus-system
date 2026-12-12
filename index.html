@@ -3,235 +3,328 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>e-Clinic | Campus Health &amp; Smart Queue Portal</title>
+  <title>e-Clinic | President University Campus Health Portal</title>
+  <meta name="description" content="Official outpatient appointment scheduling, live queue telemetry, and campus medical portal for President University." />
+
+  <!-- Favicon (Bebas Error 404) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>" />
+
+  <!-- Open Graph & Social Share Preview (WhatsApp / Line / Telegram) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="President University e-Clinic" />
+  <meta property="og:title" content="e-Clinic | President University Campus Health Portal" />
+  <meta property="og:description" content="Book outpatient clinic appointments, track live queue numbers in real time, and view physician notes online." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=80" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="e-Clinic | President University Campus Health Portal" />
+  <meta name="twitter:description" content="Book outpatient clinic appointments and monitor real-time campus clinic queues." />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="src/css/main.css" />
-  <!-- Team Member UI Polish Stylesheets -->
   <link rel="stylesheet" href="src/css/ui-adeline.css" />
   <link rel="stylesheet" href="src/css/ui-salwa.css" />
 </head>
 <body>
   <div class="page-wrapper">
-    <!-- FLOATING TOP NAVBAR -->
+    <!-- MINIMALIST FLOATING NAVBAR -->
     <header class="navbar-wrap">
-      <nav class="navbar">
-        <a href="#" class="brand">
-          <span class="brand-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 5v14M5 12h14"/>
-            </svg>
-          </span>
-          <span class="brand-name">e-Clinic <small>MEDICAL</small></span>
+      <nav class="navbar glass-gradient-border">
+        <a href="#homeSection" class="brand" data-nav-target="home">
+          <span class="brand-name">e-Clinic <small>PRESIDENT UNIVERSITY</small></span>
         </a>
 
-        <div class="nav-links">
-          <a href="#liveQueueSection">Live Queue</a>
-          <a href="#servicesSection">Departments</a>
-          <a href="#portalSection">Portal Access</a>
-          <a href="#contactFooter">Clinic Info</a>
+        <div class="nav-tabs" role="navigation" aria-label="Main Menu">
+          <a href="#homeSection" class="nav-tab active" data-nav-target="home">Home</a>
+          <a href="#departmentSection" class="nav-tab" data-nav-target="department">Department</a>
+          <a href="#liveQueueSection" class="nav-tab" data-nav-target="livequeue">Live Queue</a>
+          <a href="#aboutSection" class="nav-tab" data-nav-target="about">About Us</a>
         </div>
 
         <div class="nav-right">
-          <div id="userSessionBar" class="session-bar hidden">
+          <div id="userSessionBar" class="session-bar" style="display:none;">
             <span id="currentUserLabel" class="role-pill"></span>
-            <button id="logoutBtn" class="btn btn-pill btn-soft">Logout</button>
+            <button id="dashboardBtn" type="button" class="btn btn-pill btn-soft btn-xs">My Portal</button>
+            <button id="logoutBtn" type="button" class="btn btn-pill btn-ghost btn-xs">Sign Out</button>
           </div>
-          <a href="#portalSection" id="navCtaBtn" class="btn btn-pill btn-primary">Book Appointment</a>
+          <button type="button" id="navLoginBtn" class="btn btn-pill btn-primary btn-sm">Login</button>
         </div>
       </nav>
     </header>
 
-    <!-- HERO SECTION WITH SOFT MEDICAL GRADIENT & GLASS ACTION BAR -->
-    <section class="hero-section">
-      <div class="hero-card">
-        <div class="hero-glow hero-glow-left"></div>
-        <div class="hero-glow hero-glow-right"></div>
+    <!-- ===================================================================
+         PUBLIC LANDING VIEW (HOME, DEPARTMENT, LIVE QUEUE, ABOUT US)
+         =================================================================== -->
+    <div id="publicLandingView" class="app-view">
+      <!-- HERO SECTION -->
+      <section id="homeSection" class="hero-section">
+        <div class="hero-card glass-gradient-border">
+          <div class="hero-bg-photo">
+            <img
+              src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1400&q=80"
+              alt="Campus Physician in Clinic"
+            />
+            <div class="hero-overlay"></div>
+          </div>
 
-        <div class="hero-grid">
-          <div class="hero-content">
-            <span class="hero-tag">CAMPUS HEALTHCARE &amp; QUEUE SYSTEM</span>
-            <h1>Your Health,<br />Our Priority.</h1>
-            <p class="hero-desc">
-              Seamless online consultation booking, real-time queue monitoring, and integrated clinical care for students and university staff.
+          <div class="hero-content-wrap">
+            <div class="hero-left">
+              <span class="hero-eyebrow">PRESIDENT UNIVERSITY HEALTHCARE</span>
+              <h1 class="display-serif">Healthcare Designed<br />Around Campus Life.</h1>
+              <p class="hero-desc">
+                Minimalist outpatient scheduling, real-time queue monitoring, and coordinated care across campus medical departments.
+              </p>
+
+              <div class="hero-actions">
+                <button type="button" id="heroLoginCta" class="btn btn-pill btn-primary">Login to Portal →</button>
+                <a href="#liveQueueSection" class="btn btn-pill btn-glass" data-nav-target="livequeue">View Live Queue</a>
+              </div>
+            </div>
+
+            <!-- Floating Glass Metric Cards -->
+            <div class="hero-glass-cards">
+              <div class="mini-glass-card glass-gradient-border">
+                <span class="mini-label"><span class="dot-green"></span> Clinic Hours</span>
+                <strong class="mini-val">Mon – Fri, 08:00 – 16:00</strong>
+                <span class="mini-sub">Student Wellness Building, 1st Fl</span>
+              </div>
+
+              <div class="mini-glass-card mini-glass-highlight glass-gradient-border">
+                <span class="mini-label">Active Queue</span>
+                <strong id="heroActiveCount" class="mini-num mono-num">0</strong>
+                <span class="mini-sub">Patients in live rotation</span>
+              </div>
+
+              <div class="mini-glass-card glass-gradient-border">
+                <span class="mini-label">Completed Today</span>
+                <strong id="heroCompletedCount" class="mini-num mono-num">0</strong>
+                <span class="mini-sub">Consultations finished</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main class="container">
+        <!-- DEPARTMENT SECTION -->
+        <section id="departmentSection" class="section-block">
+          <div class="section-head">
+            <div>
+              <span class="section-eyebrow">CLINICAL SPECIALTIES</span>
+              <h2 class="display-serif">Departments & Medical Units</h2>
+            </div>
+            <p class="muted">Specialized campus health units ready for scheduled consultations.</p>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-card glass-gradient-border">
+              <div class="service-photo">
+                <img
+                  src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=700&q=80"
+                  alt="General Practice Stethoscope Examination"
+                  loading="lazy"
+                />
+                <div class="service-photo-fade"></div>
+                <span class="unit-badge mono-num">UNIT A-001</span>
+              </div>
+              <div class="service-body">
+                <h3>General Practice</h3>
+                <p>Primary outpatient consultations, fever & respiratory care, blood pressure checks, and medical notes.</p>
+              </div>
+            </article>
+
+            <article class="service-card glass-gradient-border">
+              <div class="service-photo">
+                <img
+                  src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=700&q=80"
+                  alt="Dental Clinic Care"
+                  loading="lazy"
+                />
+                <div class="service-photo-fade"></div>
+                <span class="unit-badge mono-num">UNIT B-001</span>
+              </div>
+              <div class="service-body">
+                <h3>Dental Clinic</h3>
+                <p>Oral examinations, acute toothache management, preventive scaling, and dental consultation.</p>
+              </div>
+            </article>
+
+            <article class="service-card glass-gradient-border">
+              <div class="service-photo">
+                <img
+                  src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=700&q=80"
+                  alt="Student Counseling Consultation"
+                  loading="lazy"
+                />
+                <div class="service-photo-fade"></div>
+                <span class="unit-badge mono-num">UNIT C-001</span>
+              </div>
+              <div class="service-body">
+                <h3>Student Counseling</h3>
+                <p>Confidential psychological counseling, academic stress support, and student mental wellness.</p>
+              </div>
+            </article>
+
+            <article class="service-card glass-gradient-border">
+              <div class="service-photo">
+                <img
+                  src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=700&q=80"
+                  alt="Emergency Triage Medical Equipment"
+                  loading="lazy"
+                />
+                <div class="service-photo-fade"></div>
+                <span class="unit-badge mono-num">PRIORITY</span>
+              </div>
+              <div class="service-body">
+                <h3>Emergency Triage</h3>
+                <p>Fast-track priority escalation for acute symptoms verified directly by on-duty clinic staff.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- LIVE QUEUE SECTION -->
+        <section id="liveQueueSection" class="card glass-gradient-border">
+          <div class="section-head">
+            <div>
+              <span class="section-eyebrow">REAL-TIME TELEMETRY</span>
+              <h2 class="display-serif">Live Clinic Queue Board</h2>
+            </div>
+            <div class="queue-toolbar">
+              <div class="filter-pills" role="group" aria-label="Filter queue by clinical unit">
+                <button type="button" class="filter-chip active" data-unit-filter="ALL">All Units</button>
+                <button type="button" class="filter-chip" data-unit-filter="General Practice">General</button>
+                <button type="button" class="filter-chip" data-unit-filter="Dental Clinic">Dental</button>
+                <button type="button" class="filter-chip" data-unit-filter="Mental Counseling">Counseling</button>
+                <button type="button" class="filter-chip" data-unit-filter="Emergency Triage">Emergency</button>
+              </div>
+              <span class="live-indicator"><span class="pulse-dot"></span> LIVE</span>
+            </div>
+          </div>
+          <div id="liveQueueGrid" class="queue-grid"></div>
+        </section>
+
+        <!-- ABOUT US SECTION -->
+        <section id="aboutSection" class="about-grid">
+          <div class="card glass-gradient-border about-main">
+            <span class="section-eyebrow">ABOUT US</span>
+            <h2 class="display-serif">President University Campus Clinic</h2>
+            <p class="muted" style="margin-top:0.5rem;">
+              e-Clinic integrates outpatient appointment scheduling, queue transparency, and clinical workflow management for students, administrative staff, and campus physicians at Jababeka Education Park.
             </p>
-            <div class="hero-metrics">
-              <div class="metric-pill">
-                <span class="dot-green"></span>
-                <span>Clinic Open: <strong>08:00 – 16:00</strong></span>
+            <div class="about-highlights">
+              <div class="about-pill">
+                <strong>Operating Hours</strong>
+                <span>Mon – Fri, 08:00 – 16:00 WIB</span>
               </div>
-              <div class="metric-pill">
-                <span>Avg. Wait Time: <strong>~12 Mins</strong></span>
+              <div class="about-pill">
+                <strong>Location</strong>
+                <span>Student Wellness Center, Bldg A</span>
               </div>
-            </div>
-          </div>
-
-          <!-- Visual Medical Illustration Card -->
-          <div class="hero-visual">
-            <div class="doctor-showcase">
-              <div class="floating-badge badge-top">
-                <span class="fb-icon">🩺</span>
-                <div>
-                  <strong>3 Active Units</strong>
-                  <small>General, Dental &amp; Counseling</small>
-                </div>
-              </div>
-              <div class="medical-cross-art">
-                <div class="pulse-ring"></div>
-                <div class="cross-core">
-                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round">
-                    <path d="M12 5v14M5 12h14"/>
-                  </svg>
-                </div>
-              </div>
-              <div class="floating-badge badge-bottom">
-                <span class="fb-icon">⚡</span>
-                <div>
-                  <strong>Zero-Paper Queue</strong>
-                  <small>Instant Digital Ticket &amp; Priority Triage</small>
-                </div>
+              <div class="about-pill">
+                <strong>Emergency Hotline</strong>
+                <span class="mono-num">+62 (021) 8910-9762</span>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- FLOATING GLASS QUICK-BOOKING / PORTAL BAR -->
-        <div class="glass-bar">
-          <div class="glass-item">
-            <span class="glass-label">Department</span>
-            <span class="glass-val">General, Dental &amp; Counseling</span>
+          <div class="about-photo-card glass-gradient-border">
+            <img
+              src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80"
+              alt="Campus Medical Team Group"
+              loading="lazy"
+            />
           </div>
-          <div class="glass-divider"></div>
-          <div class="glass-item">
-            <span class="glass-label">Service Hours</span>
-            <span class="glass-val">Mon – Fri (09:00 – 15:00)</span>
-          </div>
-          <div class="glass-divider"></div>
-          <div class="glass-item">
-            <span class="glass-label">Demo Access Passcode</span>
-            <span class="glass-val">Code: <strong>1234</strong> (All Roles)</span>
-          </div>
-          <a href="#portalSection" class="btn btn-pill btn-primary glass-cta">Access Portal &rarr;</a>
-        </div>
-      </div>
-    </section>
+        </section>
+      </main>
+    </div>
 
-    <main class="container">
-      <!-- LIVE CLINIC QUEUE DISPLAY BOARD (US-05) -->
-      <section id="liveQueueSection" class="section-block card live-board-card">
-        <div class="section-head">
-          <div>
-            <span class="section-eyebrow">REAL-TIME MONITOR</span>
-            <h2>Live Clinic Queue Display Board</h2>
+    <!-- ===================================================================
+         UNIFIED LOGIN VIEW (SIGN IN, REGISTER STUDENT & FORGOT PASSWORD)
+         =================================================================== -->
+    <div id="unifiedLoginView" class="app-view" style="display:none;">
+      <main class="container">
+        <section class="card glass-gradient-border auth-card">
+          <div class="auth-top-bar">
+            <span class="section-eyebrow">PORTAL AUTHENTICATION</span>
+            <button type="button" id="backToHomeBtn" class="link-btn">← Back to Home</button>
           </div>
-          <span class="live-indicator"><span class="pulse-dot"></span> LIVE UPDATES</span>
-        </div>
-        <div id="liveQueueGrid" class="queue-grid"></div>
-      </section>
+          <h2 id="authPortalTitle" class="display-serif">Sign In to e-Clinic</h2>
+          <p id="authPortalSubtitle" class="muted" style="margin-bottom:1rem;">Choose your role and enter your university credentials.</p>
 
-      <!-- OUR DEPARTMENTS / SERVICES GRID (INSPIRED BY REFERENCE) -->
-      <section id="servicesSection" class="section-block">
-        <div class="section-center-head">
-          <span class="section-eyebrow">CLINICAL UNITS</span>
-          <h2>Our Departments &amp; Services</h2>
-          <p class="muted">Select a specialized campus medical unit when scheduling your visit.</p>
-        </div>
-        <div class="services-grid">
-          <div class="service-card">
-            <div class="service-icon sky">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/>
-              </svg>
-            </div>
-            <h3>General Practice</h3>
-            <p>Primary outpatient consultations, fever &amp; flu care, blood pressure checks, and medical certificates.</p>
-            <span class="unit-code">Queue Prefix: A-001</span>
+          <!-- Role Selector Pill Bar -->
+          <div class="role-selector" role="tablist" aria-label="Select Account Role">
+            <button type="button" class="role-choice active" data-login-role="student">Student</button>
+            <button type="button" class="role-choice" data-login-role="staff">Staff</button>
+            <button type="button" class="role-choice" data-login-role="doctor">Doctor</button>
           </div>
 
-          <div class="service-card">
-            <div class="service-icon teal">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2C8 2 6 5 6 8c0 2.5 1 4.5 1.5 7 .5 2.5 1 5 2.5 5s1.5-3 2-3 1 3 2 3 2-2.5 2.5-5c.5-2.5 1.5-4.5 1.5-7 0-3-2-6-6-6z"/>
-              </svg>
-            </div>
-            <h3>Dental Clinic</h3>
-            <p>Routine oral examinations, toothache relief, scaling, and preventive dental health guidance.</p>
-            <span class="unit-code">Queue Prefix: B-001</span>
+          <!-- Student Auth Mode Switcher (Sign In vs Create Account) -->
+          <div id="studentAuthModeBar" style="display:flex; gap:0.5rem; margin-bottom:1rem;">
+            <button type="button" id="modeSignInBtn" class="btn btn-pill btn-primary btn-xs" style="flex:1;">Sign In</button>
+            <button type="button" id="modeRegisterBtn" class="btn btn-pill btn-soft btn-xs" style="flex:1;">Create Student Account</button>
           </div>
 
-          <div class="service-card">
-            <div class="service-icon indigo">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-              </svg>
-            </div>
-            <h3>Student Counseling</h3>
-            <p>Confidential mental wellness support, academic stress counseling, and holistic student care.</p>
-            <span class="unit-code">Queue Prefix: C-001</span>
-          </div>
-
-          <div class="service-card">
-            <div class="service-icon rose">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10 10H6"/><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>
-              </svg>
-            </div>
-            <h3>Emergency Priority</h3>
-            <p>Immediate triage fast-track for acute clinical symptoms with mandatory staff audit logging.</p>
-            <span class="unit-code">Fast-Track Triage</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ROLE-BASED PORTAL SECTION (US-01 to US-10) -->
-      <section id="portalSection" class="section-block">
-        <!-- LOGIN SECTION (US-01) -->
-        <div id="loginSection" class="card auth-card">
-          <div class="auth-header">
-            <span class="section-eyebrow">SECURE ACCESS</span>
-            <h2>Role-Based Portal Login</h2>
-            <p class="muted">Sign in to access Student Booking, Clinic Staff Operations, or Doctor Consultation.</p>
-          </div>
-          <form id="loginForm" class="form-grid">
+          <!-- FORM 1: SIGN IN -->
+          <form id="unifiedSignInForm" class="form-grid">
             <div class="form-group">
-              <label for="roleSelect">Select Portal Role</label>
-              <select id="roleSelect" required>
-                <option value="student">Student (Patient)</option>
-                <option value="staff">Clinic Admin / Staff</option>
-                <option value="doctor">Doctor</option>
-              </select>
+              <label id="loginEmailLabel" for="loginEmailInput">Student Email</label>
+              <input type="email" id="loginEmailInput" placeholder="name@student.president.ac.id" required />
             </div>
             <div class="form-group">
-              <label for="userNameInput">Full Name / Campus ID</label>
-              <input type="text" id="userNameInput" placeholder="e.g., Alya Putri (23018821)" required />
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <label for="loginPassInput" style="margin-bottom:0;">Password</label>
+                <button type="button" id="forgotPasswordBtn" class="link-btn" style="font-size:0.78rem;">Forgot Password?</button>
+              </div>
+              <input type="password" id="loginPassInput" placeholder="Enter your password" required />
             </div>
-            <div class="form-group">
-              <label for="passcodeInput">Access Passcode</label>
-              <input type="password" id="passcodeInput" placeholder="Enter passcode (default: 1234)" required />
-            </div>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-pill btn-primary btn-block">Sign In to Portal &rarr;</button>
-            </div>
+            <button type="submit" id="loginSubmitBtn" class="btn btn-pill btn-primary btn-block">Sign In as Student →</button>
           </form>
-          <div id="authHelperBox" class="helper-box">
-            <strong>Quick Demo Access:</strong> Enter any name and passcode <code>1234</code> for Student, Staff, or Doctor view.
-          </div>
-        </div>
 
-        <!-- STUDENT PORTAL (US-02, US-03, US-09) -->
-        <div id="studentPortal" class="portal-view hidden">
+          <!-- FORM 2: REGISTER STUDENT (SIGN UP) -->
+          <form id="studentRegisterForm" class="form-grid" style="display:none;">
+            <div class="form-group">
+              <label for="regNameInput">Full Name</label>
+              <input type="text" id="regNameInput" placeholder="e.g. Rina Maharani" required />
+            </div>
+            <div class="form-group">
+              <label for="regNimInput">Student ID (NIM)</label>
+              <input type="text" id="regNimInput" placeholder="e.g. 001202400123" required />
+            </div>
+            <div class="form-group">
+              <label for="regEmailInput">Student Email</label>
+              <input type="email" id="regEmailInput" placeholder="name@student.president.ac.id" required />
+            </div>
+            <div class="form-group">
+              <label for="regPassInput">Create Password (min. 6 characters)</label>
+              <input type="password" id="regPassInput" placeholder="Minimum 6 characters" minlength="6" required />
+            </div>
+            <button type="submit" id="regSubmitBtn" class="btn btn-pill btn-primary btn-block">Register & Enter Student Portal →</button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <!-- ===================================================================
+         AUTHENTICATED ROLE DASHBOARDS
+         =================================================================== -->
+    <div id="roleDashboardView" class="app-view" style="display:none;">
+      <main class="container">
+        <!-- Student Dashboard -->
+        <section id="studentDashboard" class="portal-view" style="display:none;">
           <div class="two-col">
-            <div class="card booking-card">
+            <div class="card glass-gradient-border">
               <span class="section-eyebrow">ONLINE SCHEDULING</span>
-              <h2>Book Clinic Appointment</h2>
-              <form id="bookingForm" class="form-stack">
+              <h2 class="display-serif">Book Clinic Appointment</h2>
+              <form id="bookingForm" class="form-stack" style="margin-top:0.85rem;">
                 <div class="form-group">
                   <label for="clinicUnit">Clinic Unit</label>
                   <select id="clinicUnit" required>
                     <option value="General Practice">General Practice (Poli Umum)</option>
                     <option value="Dental Clinic">Dental Clinic (Poli Gigi)</option>
                     <option value="Mental Counseling">Student Counseling</option>
+                    <option value="Emergency Triage">Emergency Triage (Priority Fast-Track)</option>
                   </select>
                 </div>
                 <div class="form-group">
@@ -255,107 +348,90 @@
               </form>
             </div>
 
-            <div class="card">
-              <span class="section-eyebrow">TRACKING &amp; HISTORY</span>
-              <h2>My Appointment Status &amp; Staff Notes</h2>
+            <div class="card glass-gradient-border">
+              <span class="section-eyebrow">TRACKING & HISTORY</span>
+              <h2 class="display-serif">My Appointments & Queue Status</h2>
               <div id="studentAppointmentsList" class="list-stack"></div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- CLINIC STAFF PORTAL (US-04, US-06, US-08, US-10) -->
-        <div id="staffPortal" class="portal-view hidden">
-          <div class="card workload-card" style="margin-bottom: 1.5rem;">
+        <!-- Staff Dashboard -->
+        <section id="staffDashboard" class="portal-view" style="display:none;">
+          <div class="card glass-gradient-border" style="margin-bottom: 1.15rem;">
             <span class="section-eyebrow">OPERATIONS ANALYTICS</span>
-            <h2>Daily Unit &amp; Doctor Workload Overview</h2>
+            <h2 class="display-serif">Daily Unit Workload Overview</h2>
             <div id="workloadStats" class="stats-row"></div>
           </div>
 
-          <div class="card">
-            <span class="section-eyebrow">QUEUE MANAGEMENT</span>
-            <h2>Appointment Requests &amp; Queue Controls</h2>
+          <div class="card glass-gradient-border">
+            <div class="section-head">
+              <div>
+                <span class="section-eyebrow">QUEUE MANAGEMENT</span>
+                <h2 class="display-serif">Appointment Requests & Queue Controls</h2>
+              </div>
+              <div class="filter-pills" role="group" aria-label="Filter staff table by status">
+                <button type="button" class="staff-filter-chip active" data-staff-filter="ALL">All</button>
+                <button type="button" class="staff-filter-chip" data-staff-filter="Pending">Pending</button>
+                <button type="button" class="staff-filter-chip" data-staff-filter="ACTIVE">Active</button>
+                <button type="button" class="staff-filter-chip" data-staff-filter="Completed">Completed</button>
+              </div>
+            </div>
             <div class="table-wrap">
               <table class="data-table">
                 <thead>
                   <tr>
                     <th>Queue #</th>
                     <th>Student</th>
-                    <th>Unit &amp; Slot</th>
+                    <th>Unit & Slot</th>
                     <th>Symptoms</th>
                     <th>Status</th>
-                    <th>Staff Actions</th>
+                    <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody id="staffTableBody"></tbody>
               </table>
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- DOCTOR PORTAL (US-07) -->
-        <div id="doctorPortal" class="portal-view hidden">
-          <div class="card doctor-card">
-            <span class="section-eyebrow">CLINICAL CONSULTATION</span>
-            <h2>Doctor Consultation Dashboard</h2>
-            <p class="muted">Active patients checked in or currently in consultation.</p>
+        <!-- Doctor Dashboard -->
+        <section id="doctorDashboard" class="portal-view" style="display:none;">
+          <div class="card glass-gradient-border">
+            <div class="section-head">
+              <div>
+                <span class="section-eyebrow">CLINICAL CONSULTATION</span>
+                <h2 class="display-serif">Doctor Consultation Console</h2>
+                <p class="muted">Real-time patient queue updates automatically without page refresh.</p>
+              </div>
+              <span class="live-indicator"><span class="pulse-dot"></span> LIVE SYNC</span>
+            </div>
             <div id="doctorPatientList" class="list-stack"></div>
           </div>
-        </div>
-      </section>
-    </main>
+        </section>
+      </main>
+    </div>
 
-    <!-- PROFESSIONAL 4-COLUMN MEDICAL FOOTER -->
-    <footer id="contactFooter" class="site-footer">
-      <div class="footer-grid">
-        <div>
-          <div class="brand" style="margin-bottom: 0.75rem;">
-            <span class="brand-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
-                <path d="M12 5v14M5 12h14"/>
-              </svg>
-            </span>
-            <span class="brand-name">e-Clinic <small>MEDICAL</small></span>
-          </div>
-          <p class="footer-text">Integrated campus clinic appointment &amp; real-time queue management system built by Group 4.</p>
+    <!-- MINIMALIST FOOTER -->
+    <footer class="site-footer glass-gradient-border">
+      <div class="footer-row">
+        <div class="brand">
+          <span class="brand-name">e-Clinic <small>PRESIDENT UNIVERSITY</small></span>
         </div>
-
-        <div>
-          <h4>Departments</h4>
-          <ul class="footer-list">
-            <li>General Practice</li>
-            <li>Dental Clinic</li>
-            <li>Student Counseling</li>
-            <li>Emergency Triage</li>
-          </ul>
-        </div>
-
-        <div>
-          <h4>Portal Modules</h4>
-          <ul class="footer-list">
-            <li>Student Booking</li>
-            <li>Live Queue Board</li>
-            <li>Staff Operations</li>
-            <li>Doctor Dashboard</li>
-          </ul>
-        </div>
-
-        <div>
-          <h4>Campus Health Desk</h4>
-          <p class="footer-text">Student Wellness Building, 1st Floor</p>
-          <p class="footer-hotline">+62 (021) 555-0194</p>
-          <p class="footer-text">Mon – Fri: 08:00 – 16:00 WIB</p>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        &copy; 2026 e-Clinic Campus System &bull; Group 4 (Zeerin, Adeline, Aliqa, Favian, Salwa, Guwend)
+        <span class="footer-copy">© 2026 e-Clinic Campus System • Built by President University</span>
       </div>
     </footer>
   </div>
 
+  <!-- FIREBASE COMPAT SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <!-- APPLICATION SCRIPTS -->
   <script src="src/js/core.js"></script>
-  <!-- Team Member UX Enhancement Scripts -->
   <script src="src/js/ux-favian.js"></script>
   <script src="src/js/ux-guwend.js"></script>
-  <script src="src/js/app.js"></script>
+  <script src="src/js/app.js?v=12"></script>
 </body>
 </html>
