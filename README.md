@@ -123,3 +123,5 @@ Built by **President University** Information Systems / Computing Students:
 ## 11. License
 
 This project was developed for academic and campus healthcare system demonstration purposes at **President University**.
+
+<!-- Deployment check TC-232 -->
