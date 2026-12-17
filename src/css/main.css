@@ -865,3 +865,189 @@ textarea:focus {
   background: rgba(255, 255, 255, 0.96) !important;
   border-color: #2563eb !important;
 }
+
+/* ============================================================================
+   CUSTOM IN-APP MODAL & TOAST NOTIFICATIONS (TRANSPARENT GLASSMORPHISM)
+   ============================================================================ */
+.eclinic-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: eclinicFadeIn 0.18s ease-out;
+}
+
+.eclinic-modal-backdrop.open {
+  display: flex;
+}
+
+.eclinic-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 1.35rem;
+  padding: 1.5rem;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(235, 244, 255, 0.45) 55%,
+    rgba(222, 237, 255, 0.55) 100%
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid transparent;
+  box-shadow:
+    0 20px 44px -12px rgba(15, 23, 42, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  animation: eclinicPopIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Gradient border transparan kembar dengan .glass-gradient-border */
+.eclinic-modal-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(147, 197, 253, 0.5) 50%,
+    rgba(255, 255, 255, 0.25) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.eclinic-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.65rem;
+}
+
+.eclinic-modal-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  backdrop-filter: blur(8px);
+}
+
+.eclinic-modal-icon.info { background: rgba(37, 99, 235, 0.12); color: #2563eb; }
+.eclinic-modal-icon.success { background: rgba(16, 185, 129, 0.14); color: #059669; }
+.eclinic-modal-icon.warning { background: rgba(245, 158, 11, 0.16); color: #d97706; }
+.eclinic-modal-icon.danger { background: rgba(220, 38, 38, 0.14); color: #dc2626; }
+
+.eclinic-modal-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.eclinic-modal-message {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #334155;
+  margin: 0 0 1rem;
+}
+
+.eclinic-modal-input {
+  width: 100%;
+  padding: 0.68rem 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(147, 197, 253, 0.5);
+  background: rgba(255, 255, 255, 0.6) !important;
+  backdrop-filter: blur(8px);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.86rem;
+  color: #0f172a;
+  margin-bottom: 1.15rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.eclinic-modal-input:focus {
+  background: rgba(255, 255, 255, 0.82) !important;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.eclinic-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+/* Toast Notification (Pojok Kanan Atas - Frosted Glass) */
+.eclinic-toast-wrap {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  pointer-events: none;
+}
+
+.eclinic-toast {
+  position: relative;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 260px;
+  max-width: 360px;
+  padding: 0.78rem 1rem;
+  border-radius: 1rem;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(235, 244, 255, 0.48) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 14px 30px -8px rgba(15, 23, 42, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #0f172a;
+  animation: eclinicSlideIn 0.22s ease-out;
+}
+
+.eclinic-toast.success { box-shadow: 0 12px 26px -8px rgba(16, 185, 129, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+.eclinic-toast.error { box-shadow: 0 12px 26px -8px rgba(220, 38, 38, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+.eclinic-toast.warning { box-shadow: 0 12px 26px -8px rgba(245, 158, 11, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+.eclinic-toast.info { box-shadow: 0 12px 26px -8px rgba(37, 99, 235, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+
+@keyframes eclinicFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes eclinicPopIn {
+  from { opacity: 0; transform: scale(0.94) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes eclinicSlideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}

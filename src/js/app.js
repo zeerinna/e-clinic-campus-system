@@ -72,6 +72,8 @@ let selectedLoginRole = "student";
 let studentAuthMode = "signin"; // "signin" | "register"
 let liveUnitFilter = "ALL";
 let staffStatusFilter = "ALL";
+let doctorStatusFilter = "ACTIVE"; // "ACTIVE" | "COMPLETED"
+let doctorDateFilter = "TODAY";    // "TODAY" | "ALL"
 
 function showEl(el, displayType = "block") {
   if (!el) return;
@@ -91,6 +93,87 @@ function getTodayDateString() {
 }
 
 // ============================================================================
+// CUSTOM IN-APP MODAL & TOAST HELPERS (MINIMAL SVG ICONS - NO EMOJIS)
+// ============================================================================
+const ECLINIC_ICONS = {
+  info: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`,
+  success: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`,
+  warning: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+  danger: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`,
+  error: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`
+};
+
+function showToast(message, type = "info", duration = 3200) {
+  const wrap = document.getElementById("eclinicToastWrap");
+  if (!wrap) return;
+  const el = document.createElement("div");
+  el.className = `eclinic-toast ${type}`;
+  el.innerHTML = `<span style="display:inline-flex;align-items:center;flex-shrink:0;opacity:0.85;">${ECLINIC_ICONS[type] || ECLINIC_ICONS.info}</span><span>${message}</span>`;
+  wrap.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = "0";
+    el.style.transition = "opacity 0.25s ease";
+    setTimeout(() => el.remove(), 260);
+  }, duration);
+}
+
+function openEClinicModal({
+  title = "e-Clinic Notice",
+  message = "",
+  variant = "info",
+  okText = "OK",
+  cancelText = "Cancel",
+  showCancel = false,
+  showInput = false,
+  defaultValue = "",
+  placeholder = ""
+}) {
+  return new Promise(resolve => {
+    const backdrop = document.getElementById("eclinicModalBackdrop");
+    const iconEl = document.getElementById("eclinicModalIcon");
+    const titleEl = document.getElementById("eclinicModalTitle");
+    const msgEl = document.getElementById("eclinicModalMessage");
+    const inputEl = document.getElementById("eclinicModalInput");
+    const okBtn = document.getElementById("eclinicModalOkBtn");
+    const cancelBtn = document.getElementById("eclinicModalCancelBtn");
+
+    if (!backdrop) {
+      resolve(showInput ? defaultValue : true);
+      return;
+    }
+
+    iconEl.className = `eclinic-modal-icon ${variant}`;
+    iconEl.innerHTML = ECLINIC_ICONS[variant] || ECLINIC_ICONS.info;
+    titleEl.textContent = title;
+    msgEl.textContent = message;
+    okBtn.textContent = okText;
+    cancelBtn.textContent = cancelText;
+    cancelBtn.style.display = showCancel ? "inline-flex" : "none";
+
+    if (showInput) {
+      inputEl.style.display = "block";
+      inputEl.value = defaultValue;
+      inputEl.placeholder = placeholder;
+      setTimeout(() => inputEl.focus(), 50);
+    } else {
+      inputEl.style.display = "none";
+    }
+
+    backdrop.classList.add("open");
+
+    const close = result => {
+      backdrop.classList.remove("open");
+      okBtn.onclick = null;
+      cancelBtn.onclick = null;
+      resolve(result);
+    };
+
+    okBtn.onclick = () => close(showInput ? inputEl.value : true);
+    cancelBtn.onclick = () => close(showInput ? null : false);
+  });
+}
+
+// ============================================================================
 // REAL-TIME SYNC FIRESTORE
 // ============================================================================
 async function syncItemToFirestore(item) {
@@ -101,7 +184,12 @@ async function syncItemToFirestore(item) {
     });
   } catch (err) {
     console.error("Gagal menyimpan ke Firestore:", err);
-    alert("Failed to sync with database. Please ensure you are signed in properly.");
+    await openEClinicModal({
+      title: "Database Sync Failed",
+      message: "Failed to sync with database. Please ensure you are signed in properly.",
+      variant: "danger",
+      okText: "OK"
+    });
   }
 }
 
@@ -133,14 +221,6 @@ function badgeClass(status) {
 function generateEmergencyQueueCode(list) {
   const count = list.filter(a => a.queueNumber && a.queueNumber.startsWith("E-")).length + 1;
   return "E-" + String(count).padStart(3, "0");
-}
-
-function sortEmergencyFirst(list) {
-  return [...list].sort((a, b) => {
-    if (a.priority === "Emergency" && b.priority !== "Emergency") return -1;
-    if (a.priority !== "Emergency" && b.priority === "Emergency") return 1;
-    return 0;
-  });
 }
 
 // ============================================================================
@@ -241,6 +321,7 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
   currentUser = null;
   saveSession();
   showMainScreen("public");
+  showToast("Signed out successfully.", "info");
 });
 
 // ============================================================================
@@ -330,7 +411,12 @@ document.getElementById("studentRegisterForm").addEventListener("submit", async 
   const password = document.getElementById("regPassInput").value;
 
   if (!email.endsWith("@student.president.ac.id")) {
-    alert("Please use your official campus email (@student.president.ac.id).");
+    await openEClinicModal({
+      title: "Invalid Campus Email",
+      message: "Please use your official campus email (@student.president.ac.id).",
+      variant: "warning",
+      okText: "Got it"
+    });
     return;
   }
 
@@ -356,30 +442,51 @@ document.getElementById("studentRegisterForm").addEventListener("submit", async 
     saveSession();
     e.target.reset();
     showMainScreen("dashboard");
+    showToast(`Welcome to e-Clinic, ${name}.`, "success");
   } catch (err) {
-    alert("Registration failed: " + err.message);
+    await openEClinicModal({
+      title: "Registration Failed",
+      message: err.message,
+      variant: "danger",
+      okText: "Close"
+    });
   } finally {
     regBtn.disabled = false;
     regBtn.textContent = "Register & Enter Student Portal →";
   }
 });
 
-// SIGN IN RESMI MELALUI FIREBASE AUTH UNTUK SEMUA ROLE (STUDENT, STAFF, DOCTOR)
+// SIGN IN RESMI MELALUI FIREBASE AUTH UNTUK SEMUA ROLE
 document.getElementById("unifiedSignInForm").addEventListener("submit", async e => {
   e.preventDefault();
   const email = document.getElementById("loginEmailInput").value.trim().toLowerCase();
   const password = document.getElementById("loginPassInput").value;
 
   if (selectedLoginRole === "staff" && email !== "staff@president.ac.id") {
-    alert("Invalid Staff email address.");
+    await openEClinicModal({
+      title: "Invalid Staff Email",
+      message: "Please enter the authorized clinic staff email address.",
+      variant: "warning",
+      okText: "OK"
+    });
     return;
   }
   if (selectedLoginRole === "doctor" && email !== "doctor@president.ac.id") {
-    alert("Invalid Doctor email address.");
+    await openEClinicModal({
+      title: "Invalid Doctor Email",
+      message: "Please enter the authorized campus doctor email address.",
+      variant: "warning",
+      okText: "OK"
+    });
     return;
   }
   if (selectedLoginRole === "student" && !email.endsWith("@student.president.ac.id")) {
-    alert("Students must sign in with @student.president.ac.id email.");
+    await openEClinicModal({
+      title: "Invalid Student Email",
+      message: "Students must sign in with an @student.president.ac.id email.",
+      variant: "warning",
+      okText: "OK"
+    });
     return;
   }
 
@@ -420,8 +527,14 @@ document.getElementById("unifiedSignInForm").addEventListener("submit", async e 
     saveSession();
     e.target.reset();
     showMainScreen("dashboard");
+    showToast(`Signed in as ${currentUser.name}`, "success");
   } catch (err) {
-    alert("Sign in failed: " + err.message);
+    await openEClinicModal({
+      title: "Sign In Failed",
+      message: err.message,
+      variant: "danger",
+      okText: "Try Again"
+    });
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = ROLE_META[selectedLoginRole].button;
@@ -431,23 +544,38 @@ document.getElementById("unifiedSignInForm").addEventListener("submit", async e 
 // FORGOT PASSWORD (KIRIM EMAIL RESET PASSWORD DARI FIREBASE)
 document.getElementById("forgotPasswordBtn").addEventListener("click", async () => {
   const currentTypedEmail = document.getElementById("loginEmailInput").value.trim();
-  const email = prompt("Enter your registered student email to receive a password reset link:", currentTypedEmail);
+  const email = await openEClinicModal({
+    title: "Reset Password",
+    message: "Enter your registered student email to receive a password reset link:",
+    variant: "info",
+    okText: "Send Reset Link",
+    cancelText: "Cancel",
+    showCancel: true,
+    showInput: true,
+    defaultValue: currentTypedEmail,
+    placeholder: "name@student.president.ac.id"
+  });
   if (!email) return;
 
   try {
     await auth.sendPasswordResetEmail(email.trim().toLowerCase());
-    alert("Password reset email sent! Please check your inbox (and Spam folder).");
+    showToast("Password reset email sent. Check your inbox or Spam folder.", "success", 4200);
   } catch (err) {
-    alert("Could not send reset email: " + err.message);
+    await openEClinicModal({
+      title: "Reset Email Failed",
+      message: err.message,
+      variant: "danger",
+      okText: "Close"
+    });
   }
 });
 
 // ============================================================================
 // RENDERING: LIVE QUEUE BOARD & HERO COUNTERS
 // ============================================================================
-document.querySelectorAll(".filter-chip").forEach(chip => {
+document.querySelectorAll(".filter-chip[data-unit-filter]").forEach(chip => {
   chip.addEventListener("click", () => {
-    document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+    document.querySelectorAll(".filter-chip[data-unit-filter]").forEach(c => c.classList.remove("active"));
     chip.classList.add("active");
     liveUnitFilter = chip.dataset.unitFilter;
     renderLiveBoard();
@@ -472,14 +600,25 @@ function renderLiveBoard() {
       active = active.filter(a => a.unit === liveUnitFilter);
     }
   }
-  active = sortEmergencyFirst(active);
+
+  active.sort((a, b) => {
+    if (a.status === "In Consultation" && b.status !== "In Consultation") return -1;
+    if (b.status === "In Consultation" && a.status !== "In Consultation") return 1;
+    if (a.priority === "Emergency" && b.priority !== "Emergency") return -1;
+    if (b.priority === "Emergency" && a.priority !== "Emergency") return 1;
+    return (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0);
+  });
 
   if (active.length === 0) {
     grid.innerHTML = `<div class="queue-box"><p class="muted">No active queue numbers currently called for this unit.</p></div>`;
     return;
   }
 
-  grid.innerHTML = active.map(a => `
+  const MAX_HOME_QUEUE = 6;
+  const visible = active.slice(0, MAX_HOME_QUEUE);
+  const remaining = active.length - visible.length;
+
+  grid.innerHTML = visible.map(a => `
     <div class="queue-box" style="${a.priority === "Emergency" ? "border-color: rgba(220,38,38,0.45); background: rgba(254,242,242,0.75);" : ""}">
       <div class="queue-num">
         ${a.queueNumber}
@@ -489,7 +628,9 @@ function renderLiveBoard() {
       <div style="font-size:0.78rem; margin: 0.2rem 0 0.4rem; color:#475569;">${a.studentName}</div>
       <span class="${badgeClass(a.status)}">${a.status}</span>
     </div>
-  `).join("");
+  `).join("") + (remaining > 0
+    ? `<div class="queue-box" style="display:flex;align-items:center;justify-content:center;color:#475569;font-size:0.85rem;"><strong>+${remaining} more waiting in queue</strong></div>`
+    : "");
 }
 
 // ============================================================================
@@ -522,7 +663,7 @@ function renderStudentPortal() {
         <p style="font-size:0.78rem; margin:0.3rem 0;">Queue: <strong class="mono-num">${a.queueNumber}</strong></p>
         ${isCompleted
           ? `<div style="margin-top:0.35rem; padding:0.5rem 0.65rem; border-radius:0.6rem; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.28); font-size:0.78rem; color:#065f46;">
-               <strong>🩺 Doctor's Note & Prescription:</strong><br/>${a.staffNote}
+               <strong>Doctor's Note & Prescription:</strong><br/>${a.staffNote}
              </div>`
           : `<p style="font-size:0.76rem; color:#475569;">Note: ${a.staffNote}</p>`
         }
@@ -548,7 +689,12 @@ document.getElementById("bookingForm").addEventListener("submit", async e => {
     ["Pending", "Approved", "Checked-In", "In Consultation"].includes(a.status)
   );
   if (hasDuplicate) {
-    alert("You already have an active appointment request for this date and time slot.");
+    await openEClinicModal({
+      title: "Duplicate Time Slot",
+      message: "You already have an active appointment request for this date and time slot.",
+      variant: "warning",
+      okText: "Got it"
+    });
     return;
   }
 
@@ -582,6 +728,12 @@ document.getElementById("bookingForm").addEventListener("submit", async e => {
   visitDateEl.min = today;
 
   await syncItemToFirestore(created);
+  showToast(
+    isEmergency
+      ? `Emergency triage registered. Queue: ${created.queueNumber}`
+      : "Appointment request submitted successfully.",
+    isEmergency ? "warning" : "success"
+  );
 });
 
 document.querySelectorAll(".staff-filter-chip").forEach(chip => {
@@ -611,7 +763,31 @@ function renderStaffPortal() {
   } else if (staffStatusFilter === "Completed") {
     filtered = appointments.filter(a => a.status === "Completed");
   }
-  filtered = sortEmergencyFirst(filtered);
+
+  const staffStatusOrder = {
+    "Pending": 1,
+    "In Consultation": 2,
+    "Checked-In": 3,
+    "Approved": 4,
+    "No-Show": 5,
+    "Completed": 6,
+    "Cancelled": 7,
+    "Rejected": 8
+  };
+
+  filtered = [...filtered].sort((a, b) => {
+    const closed = ["Completed", "Cancelled", "Rejected", "No-Show"];
+    const aEmerg = a.priority === "Emergency" && !closed.includes(a.status);
+    const bEmerg = b.priority === "Emergency" && !closed.includes(b.status);
+    if (aEmerg && !bEmerg) return -1;
+    if (bEmerg && !aEmerg) return 1;
+
+    const orderA = staffStatusOrder[a.status] || 99;
+    const orderB = staffStatusOrder[b.status] || 99;
+    if (orderA !== orderB) return orderA - orderB;
+
+    return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
+  });
 
   const tbody = document.getElementById("staffTableBody");
   if (!tbody) return;
@@ -646,42 +822,113 @@ function renderStaffPortal() {
   `).join("");
 }
 
+// EVENT LISTENER FILTER DOCTOR CONSOLE
+document.querySelectorAll(".doctor-status-chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll(".doctor-status-chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    doctorStatusFilter = chip.dataset.doctorStatus;
+    renderDoctorPortal();
+  });
+});
+
+document.querySelectorAll(".doctor-date-chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll(".doctor-date-chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    doctorDateFilter = chip.dataset.doctorDate;
+    renderDoctorPortal();
+  });
+});
+
 function renderDoctorPortal() {
   if (!currentUser || currentUser.role !== "doctor") return;
   const list = document.getElementById("doctorPatientList");
+  const badgeEl = document.getElementById("doctorQueueBadge");
   if (!list) return;
 
-  let queue = appointments.filter(a =>
-    ["Approved", "Checked-In", "In Consultation", "Completed"].includes(a.status)
-  );
-  queue = sortEmergencyFirst(queue);
+  const today = getTodayDateString();
+  const dateFiltered = doctorDateFilter === "TODAY"
+    ? appointments.filter(a => a.date === today)
+    : appointments;
+
+  const waitingCount = dateFiltered.filter(a => ["Approved", "Checked-In"].includes(a.status)).length;
+  const inConsultCount = dateFiltered.filter(a => a.status === "In Consultation").length;
+  if (badgeEl) {
+    badgeEl.textContent = `Waiting: ${waitingCount} • In Consultation: ${inConsultCount}`;
+  }
+
+  const hasActiveConsultation = appointments.some(a => a.status === "In Consultation");
+
+  let queue = doctorStatusFilter === "ACTIVE"
+    ? dateFiltered.filter(a => ["In Consultation", "Checked-In", "Approved"].includes(a.status))
+    : dateFiltered.filter(a => a.status === "Completed");
+
+  const doctorStatusOrder = {
+    "In Consultation": 1,
+    "Checked-In": 2,
+    "Approved": 3,
+    "Completed": 4
+  };
+
+  queue = [...queue].sort((a, b) => {
+    const orderA = doctorStatusOrder[a.status] || 99;
+    const orderB = doctorStatusOrder[b.status] || 99;
+
+    if (doctorStatusFilter === "ACTIVE") {
+      if (a.status === "In Consultation" && b.status !== "In Consultation") return -1;
+      if (b.status === "In Consultation" && a.status !== "In Consultation") return 1;
+      if (a.priority === "Emergency" && b.priority !== "Emergency") return -1;
+      if (b.priority === "Emergency" && a.priority !== "Emergency") return 1;
+      if (orderA !== orderB) return orderA - orderB;
+      return (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0);
+    }
+
+    return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
+  });
 
   if (queue.length === 0) {
-    list.innerHTML = `<p class="muted">No active patients in queue.</p>`;
+    list.innerHTML = `<p class="muted">${doctorStatusFilter === "ACTIVE"
+      ? (doctorDateFilter === "TODAY" ? "No active patients waiting for today." : "No active patients in queue.")
+      : (doctorDateFilter === "TODAY" ? "No completed consultations yet today." : "No completed consultations found.")
+    }</p>`;
     return;
   }
 
-  list.innerHTML = queue.map(a => `
-    <div class="item-box" style="${a.priority === "Emergency" ? "border-color: rgba(220,38,38,0.45); background: rgba(254,242,242,0.72);" : ""}">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-        <strong style="font-size:0.84rem;">
-          <span class="mono-num">[${a.queueNumber}]</span> ${a.studentName} — ${a.unit}
-          ${a.priority === "Emergency" ? `<span class="priority-tag">URGENT</span>` : ""}
-        </strong>
-        <span class="${badgeClass(a.status)}">${a.status}</span>
+  list.innerHTML = queue.map(a => {
+    const isConsulting = a.status === "In Consultation";
+    const isEmergency = a.priority === "Emergency";
+    const boxStyle = isConsulting
+      ? "border: 2px solid #2563eb; background: rgba(239,246,255,0.85);"
+      : isEmergency
+        ? "border-color: rgba(220,38,38,0.45); background: rgba(254,242,242,0.72);"
+        : "";
+
+    const disableStart = hasActiveConsultation && !isConsulting;
+
+    return `
+      <div class="item-box" style="${boxStyle}">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+          <strong style="font-size:0.84rem;">
+            <span class="mono-num">[${a.queueNumber}]</span> ${a.studentName} — ${a.unit}
+            ${isEmergency ? `<span class="priority-tag">URGENT</span>` : ""}
+          </strong>
+          <span class="${badgeClass(a.status)}">${a.status}</span>
+        </div>
+        <p style="font-size:0.8rem; margin:0.35rem 0;">${window.GuwendUX.formatConsultationSummary(a.symptoms)}</p>
+        <p style="font-size:0.74rem; color:#64748b; margin-bottom:0.45rem;">Slot: ${a.date} (${a.slot}) • ${a.staffNote}</p>
+        <div class="action-group" style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          ${["Approved", "Checked-In"].includes(a.status) ? `
+            <button type="button" class="btn btn-primary btn-xs" ${disableStart ? "disabled title=\"Finish active consultation first\" style=\"opacity:0.5; cursor:not-allowed;\"" : ""} onclick="handleStatus('${a.id}', 'In Consultation', 'Doctor started consultation')">Start Consultation</button>
+            ${disableStart ? `<small class="muted" style="font-size:0.72rem;">Finish active consultation first</small>` : ""}
+          ` : ""}
+          ${a.status !== "Completed" ? `
+            <button type="button" class="btn btn-success btn-xs" onclick="handleDoctorComplete('${a.id}')">Mark Completed</button>
+          ` : ""}
+        </div>
       </div>
-      <p style="font-size:0.8rem; margin:0.35rem 0;">${window.GuwendUX.formatConsultationSummary(a.symptoms)}</p>
-      <p style="font-size:0.74rem; color:#64748b; margin-bottom:0.45rem;">Slot: ${a.date} (${a.slot}) • ${a.staffNote}</p>
-      <div class="action-group">
-        ${["Approved", "Checked-In"].includes(a.status) ? `
-          <button type="button" class="btn btn-primary btn-xs" onclick="handleStatus('${a.id}', 'In Consultation', 'Doctor started consultation')">Start Consultation</button>
-        ` : ""}
-        ${a.status !== "Completed" ? `
-          <button type="button" class="btn btn-success btn-xs" onclick="handleDoctorComplete('${a.id}')">Mark Completed</button>
-        ` : ""}
-      </div>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 }
 
 function renderAll() {
@@ -692,57 +939,121 @@ function renderAll() {
 }
 
 // ============================================================================
-// GLOBAL ACTION HANDLERS
+// GLOBAL ACTION HANDLERS (MINIMAL SVG MODAL & TOAST)
 // ============================================================================
 window.handleApprove = async id => {
   const item = appointments.find(a => a.id === id);
-  if (!window.FavianUX.confirmApprovalAction("Approval", item.studentName)) return;
+  const confirmed = await openEClinicModal({
+    title: "Confirm Approval",
+    message: `Approve appointment request and assign a live queue number for ${item.studentName}?`,
+    variant: "success",
+    okText: "Approve & Assign",
+    cancelText: "Cancel",
+    showCancel: true
+  });
+  if (!confirmed) return;
+
   const updatedList = EClinicCore.approveAppointment(appointments, id);
   const updatedItem = updatedList.find(a => a.id === id);
   await syncItemToFirestore(updatedItem);
+  showToast(`Queue ${updatedItem.queueNumber} assigned for ${item.studentName}`, "success");
 };
 
 window.handleReject = async id => {
-  const reason = prompt("Enter rejection note for student:", "Selected time slot is full");
+  const reason = await openEClinicModal({
+    title: "Reject Appointment",
+    message: "Enter a rejection note that will be visible to the student:",
+    variant: "danger",
+    okText: "Reject Request",
+    cancelText: "Cancel",
+    showCancel: true,
+    showInput: true,
+    defaultValue: "Selected time slot is full"
+  });
   if (reason === null) return;
-  const updatedList = EClinicCore.updateQueueStatus(appointments, id, "Rejected", reason);
+
+  const updatedList = EClinicCore.updateQueueStatus(appointments, id, "Rejected", reason.trim() || "Rejected by clinic staff.");
   const updatedItem = updatedList.find(a => a.id === id);
   await syncItemToFirestore(updatedItem);
+  showToast("Appointment request rejected.", "warning");
 };
 
 window.handleStatus = async (id, status, note = null) => {
+  if (status === "In Consultation") {
+    const alreadyActive = appointments.find(a => a.status === "In Consultation" && a.id !== id);
+    if (alreadyActive) {
+      await openEClinicModal({
+        title: "Active Consultation in Progress",
+        message: `Please complete the active consultation (${alreadyActive.queueNumber} - ${alreadyActive.studentName}) before starting a new one.`,
+        variant: "warning",
+        okText: "Got it"
+      });
+      return;
+    }
+  }
   const updatedList = EClinicCore.updateQueueStatus(appointments, id, status, note);
   const updatedItem = updatedList.find(a => a.id === id);
   await syncItemToFirestore(updatedItem);
+  showToast(`Status updated to ${status}`, "info");
 };
 
 window.handleDoctorComplete = async id => {
   const item = appointments.find(a => a.id === id);
-  const diagnosisNote = prompt(
-    `Enter optional diagnosis / prescription note for ${item ? item.studentName : "patient"}:`,
-    "Rest 2 days, Paracetamol 3x500mg after meals."
-  );
+  const diagnosisNote = await openEClinicModal({
+    title: "Complete Consultation",
+    message: `Add optional diagnosis or prescription note for ${item ? item.studentName : "patient"}:`,
+    variant: "success",
+    okText: "Mark Completed",
+    cancelText: "Cancel",
+    showCancel: true,
+    showInput: true,
+    defaultValue: "Rest 2 days, Paracetamol 3x500mg after meals."
+  });
   if (diagnosisNote === null) return;
+
   const finalNote = diagnosisNote.trim() || "Consultation completed by Physician.";
   const updatedList = EClinicCore.updateQueueStatus(appointments, id, "Completed", finalNote);
   const updatedItem = updatedList.find(a => a.id === id);
   await syncItemToFirestore(updatedItem);
+  showToast("Consultation marked as Completed.", "success");
 };
 
 window.handleEmergency = async id => {
-  const reason = prompt("Enter mandatory emergency priority audit reason:", "Acute clinical symptoms");
+  const reason = await openEClinicModal({
+    title: "Emergency Escalation",
+    message: "Enter mandatory emergency priority audit reason:",
+    variant: "danger",
+    okText: "Escalate Priority",
+    cancelText: "Cancel",
+    showCancel: true,
+    showInput: true,
+    defaultValue: "Acute clinical symptoms"
+  });
   if (!reason) return;
-  const updatedList = EClinicCore.prioritizeEmergency(appointments, id, reason);
+
+  const updatedList = EClinicCore.prioritizeEmergency(appointments, id, reason.trim());
   const updatedItem = updatedList.find(a => a.id === id);
   await syncItemToFirestore(updatedItem);
+  showToast("Escalated to Emergency Priority.", "warning");
 };
 
 window.handleStudentCancel = async id => {
-  const reason = window.GuwendUX.promptCancellationReason();
+  const reason = await openEClinicModal({
+    title: "Cancel Appointment",
+    message: "Please tell us briefly why you are cancelling this request:",
+    variant: "warning",
+    okText: "Confirm Cancel",
+    cancelText: "Keep Request",
+    showCancel: true,
+    showInput: true,
+    defaultValue: "Schedule conflict"
+  });
   if (reason === null) return;
-  const updatedList = EClinicCore.cancelPendingAppointment(appointments, id, reason);
+
+  const updatedList = EClinicCore.cancelPendingAppointment(appointments, id, reason.trim() || "Cancelled by student.");
   const updatedItem = updatedList.find(a => a.id === id);
   await syncItemToFirestore(updatedItem);
+  showToast("Appointment request cancelled.", "info");
 };
 
 // Initial boot

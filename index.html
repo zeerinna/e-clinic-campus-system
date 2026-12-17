@@ -6,8 +6,8 @@
   <title>e-Clinic | President University Campus Health Portal</title>
   <meta name="description" content="Official outpatient appointment scheduling, live queue telemetry, and campus medical portal for President University." />
 
-  <!-- Favicon (Bebas Error 404) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>" />
+  <!-- Favicon SVG Medis Biru (Bebas Emoji & Bebas Error 404) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6V8z' fill='%23ffffff'/%3E%3C/svg%3E" />
 
   <!-- Open Graph & Social Share Preview (WhatsApp / Line / Telegram) -->
   <meta property="og:type" content="website" />
@@ -398,14 +398,30 @@
         <!-- Doctor Dashboard -->
         <section id="doctorDashboard" class="portal-view" style="display:none;">
           <div class="card glass-gradient-border">
-            <div class="section-head">
+            <div class="section-head" style="flex-wrap:wrap; gap:0.75rem;">
               <div>
                 <span class="section-eyebrow">CLINICAL CONSULTATION</span>
                 <h2 class="display-serif">Doctor Consultation Console</h2>
                 <p class="muted">Real-time patient queue updates automatically without page refresh.</p>
               </div>
-              <span class="live-indicator"><span class="pulse-dot"></span> LIVE SYNC</span>
+              <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+                <span id="doctorQueueBadge" class="role-pill mono-num" style="font-size:0.78rem;">Waiting: 0 • In Consultation: 0</span>
+                <span class="live-indicator"><span class="pulse-dot"></span> LIVE SYNC</span>
+              </div>
             </div>
+
+            <!-- Filter Bar: Tanggal & Status -->
+            <div class="queue-toolbar" style="margin: 0.75rem 0 1rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.6rem;">
+              <div class="filter-pills" role="group" aria-label="Filter doctor queue by status">
+                <button type="button" class="doctor-status-chip filter-chip active" data-doctor-status="ACTIVE">Active Queue</button>
+                <button type="button" class="doctor-status-chip filter-chip" data-doctor-status="COMPLETED">Completed</button>
+              </div>
+              <div class="filter-pills" role="group" aria-label="Filter doctor queue by date">
+                <button type="button" class="doctor-date-chip filter-chip active" data-doctor-date="TODAY">Today</button>
+                <button type="button" class="doctor-date-chip filter-chip" data-doctor-date="ALL">All Dates</button>
+              </div>
+            </div>
+
             <div id="doctorPatientList" class="list-stack"></div>
           </div>
         </section>
@@ -423,6 +439,23 @@
     </footer>
   </div>
 
+  <!-- CUSTOM IN-APP MODAL & TOAST (BEBAS EMOJI) -->
+  <div id="eclinicModalBackdrop" class="eclinic-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="eclinic-modal-card">
+      <div class="eclinic-modal-header">
+        <span id="eclinicModalIcon" class="eclinic-modal-icon info"></span>
+        <h3 id="eclinicModalTitle" class="eclinic-modal-title">Notification</h3>
+      </div>
+      <p id="eclinicModalMessage" class="eclinic-modal-message"></p>
+      <input id="eclinicModalInput" type="text" class="eclinic-modal-input" style="display:none;" />
+      <div class="eclinic-modal-actions">
+        <button id="eclinicModalCancelBtn" type="button" class="btn btn-pill btn-soft btn-sm">Cancel</button>
+        <button id="eclinicModalOkBtn" type="button" class="btn btn-pill btn-primary btn-sm">OK</button>
+      </div>
+    </div>
+  </div>
+  <div id="eclinicToastWrap" class="eclinic-toast-wrap" aria-live="polite"></div>
+
   <!-- FIREBASE COMPAT SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -432,6 +465,6 @@
   <script src="src/js/core.js"></script>
   <script src="src/js/ux-favian.js"></script>
   <script src="src/js/ux-guwend.js"></script>
-  <script src="src/js/app.js?v=12"></script>
+  <script src="src/js/app.js?v=15"></script>
 </body>
 </html>
